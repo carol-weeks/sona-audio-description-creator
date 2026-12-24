@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Sona Movie Describer
+Comment=Make audio description for movies, for blind and low-vision viewers
+Exec=sona-movie-describer %f
+Icon=applications-multimedia
+Terminal=false
+Categories=AudioVideo;Video;Accessibility;
+MimeType=video/mp4;video/x-matroska;video/webm;video/x-msvideo;video/quicktime;
+Keywords=audio description;blind;movie;accessibility;
