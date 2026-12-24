@@ -1,4 +1,4 @@
-# Sona Movie Describer - the working part (no windows here).
+# Sona Audio Description Creator - the working part (no windows here).
 # Copyright (C) 2026 Carol and Josh (jhdrummer3)
 # License: GNU AGPL version 3 or later. See LICENSE.
 """Turns a movie into audio description.
@@ -23,8 +23,8 @@ import time
 import urllib.request
 import wave
 
-APP_ID = "sona-movie-describer"
-APP_NAME = "Sona Movie Describer"
+APP_ID = "sona-audio-description-creator"
+APP_NAME = "Sona Audio Description Creator"
 VERSION = "1.0.0"
 COPYRIGHT = "Copyright (C) 2026 Carol and Josh (jhdrummer3)"
 
@@ -496,7 +496,7 @@ def whisper_model_path(name):
 def download(url, dest, progress, cancel):
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     tmp = dest + ".part"
-    req = urllib.request.Request(url, headers={"User-Agent": "sona-movie-describer"})
+    req = urllib.request.Request(url, headers={"User-Agent": "sona-audio-description-creator"})
     with urllib.request.urlopen(req, timeout=60) as r, open(tmp, "wb") as f:
         total = int(r.headers.get("Content-Length") or 0)
         done = 0

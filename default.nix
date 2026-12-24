@@ -1,4 +1,4 @@
-# Sona Movie Describer
+# Sona Audio Description Creator
 # Copyright (C) 2026 Carol and Josh (jhdrummer3)
 # License: GNU AGPL version 3 or later.
 { pkgs ? import <nixpkgs> { } }:
@@ -8,7 +8,7 @@ let
   goodWithGtk = gst.gst-plugins-good.override { gtkSupport = true; };
 in
 pkgs.python3Packages.buildPythonApplication {
-  pname = "sona-movie-describer";
+  pname = "sona-audio-description-creator";
   version = "1.0.0";
   format = "other";
   src = pkgs.lib.cleanSource ./.;
@@ -24,8 +24,8 @@ pkgs.python3Packages.buildPythonApplication {
   checkPhase = "HOME=$TMPDIR XDG_DATA_HOME=$TMPDIR/data XDG_CONFIG_HOME=$TMPDIR/config python3 tests/test_core.py";
   installPhase = ''
     install -Dm644 describer_core.py $out/${pkgs.python3.sitePackages}/describer_core.py
-    install -Dm755 movie_describer.py $out/bin/sona-movie-describer
-    install -Dm644 sona-movie-describer.desktop $out/share/applications/sona-movie-describer.desktop
+    install -Dm755 audio_description_creator.py $out/bin/sona-audio-description-creator
+    install -Dm644 sona-audio-description-creator.desktop $out/share/applications/sona-audio-description-creator.desktop
   '';
   preFixup = ''
     makeWrapperArgs+=(
@@ -41,6 +41,6 @@ pkgs.python3Packages.buildPythonApplication {
   meta = {
     description = "Make audio description for movies, for blind and low-vision viewers";
     license = pkgs.lib.licenses.agpl3Plus;
-    mainProgram = "sona-movie-describer";
+    mainProgram = "sona-audio-description-creator";
   };
 }

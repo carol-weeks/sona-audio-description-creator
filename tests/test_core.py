@@ -1,4 +1,4 @@
-# Tests for Sona Movie Describer. Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0-or-later.
+# Tests for Sona Audio Description Creator. Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0-or-later.
 # Uses a made-up movie and a stand-in AI, so no internet and no cost.
 import json
 import os
