@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Sona Movie Describer - accessible audio description maker.
+# Sona Audio Description Creator - accessible audio description maker.
 # Copyright (C) 2026 Carol and Josh (jhdrummer3)
 # License: GNU AGPL version 3 or later. See LICENSE.
 
@@ -15,7 +15,7 @@ from gi.repository import Gdk, GLib, Gst, Gtk  # noqa: E402
 
 import describer_core as core  # noqa: E402
 
-KEYS_HELP = """Keys in Sona Movie Describer
+KEYS_HELP = """Keys in Sona Audio Description Creator
 
 Control O: open a movie.
 F5: describe the movie (or go on where it stopped).
@@ -801,7 +801,7 @@ class Window(Gtk.ApplicationWindow):
                             comments="Makes audio description for movies, so blind and low-vision people "
                                      "can follow what happens on screen.",
                             copyright=core.COPYRIGHT, license_type=Gtk.License.AGPL_3_0,
-                            website="https://github.com/sona-groop/sona-movie-describer")
+                            website="https://github.com/sona-groop/sona-audio-description-creator")
         d.run()
         d.destroy()
 
@@ -822,7 +822,7 @@ class Window(Gtk.ApplicationWindow):
 
 class App(Gtk.Application):
     def __init__(self):
-        super().__init__(application_id="org.sona.MovieDescriber")
+        super().__init__(application_id="org.sona.AudioDescriptionCreator")
         self.win = None
 
     def do_activate(self):

@@ -1,6 +1,6 @@
-# Sona Movie Describer
+# Sona Audio Description Creator
 
-Sona Movie Describer makes audio description for movies. Blind and low-vision people can then hear what happens on screen.
+Sona Audio Description Creator makes audio description for movies. Blind and low-vision people can then hear what happens on screen.
 
 The app works with the Linda and Orca screen readers. You can do everything with the keyboard.
 
@@ -59,17 +59,17 @@ Describing movies you own, for your own use, is fine. Do not share copies of who
 On NixOS:
 
     nix-build
-    ./result/bin/sona-movie-describer
+    ./result/bin/sona-audio-description-creator
 
 The tests need no internet and cost nothing. They run during the build. The window test uses a hidden screen with private folders and no sound:
 
-    nix-shell -p ffmpeg-headless --run "tests/window_check.sh result/bin/sona-movie-describer"
+    nix-shell -p ffmpeg-headless --run "tests/window_check.sh result/bin/sona-audio-description-creator"
 
-Files are kept in ~/.local/share/sona-movie-describer: projects, downloaded models, and the voice cache. Settings are kept in ~/.config/sona-movie-describer/settings.json. Only you can read that file, because it can hold your API key.
+Files are kept in ~/.local/share/sona-audio-description-creator: projects, downloaded models, and the voice cache. Settings are kept in ~/.config/sona-audio-description-creator/settings.json. Only you can read that file, because it can hold your API key.
 
 ## License
 
-Sona Movie Describer
+Sona Audio Description Creator
 Copyright (C) 2026 Carol and Josh (jhdrummer3)
 
 This is free software under the GNU Affero General Public License, version 3 or later. See LICENSE.
