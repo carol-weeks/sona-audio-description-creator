@@ -1,0 +1,10 @@
+{
+ "name": "sona-audio-description-creator",
+ "productName": "Sona Audio Description Creator",
+ "version": "1.0.0",
+ "main": "main.js",
+ "license": "AGPL-3.0-or-later",
+ "dependencies": {
+  "@anthropic-ai/sdk": "1.25.0"
+ }
+}
