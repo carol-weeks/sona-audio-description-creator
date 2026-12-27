@@ -1,0 +1,21 @@
+body { font: 18px/1.5 "Segoe UI", system-ui, sans-serif; margin: 0 1.2em 2em; background: #fff; color: #111; }
+h1 { font-size: 1.5em; margin: .6em 0 .3em; }
+label { display: block; margin-top: .6em; }
+input, select, button { font: inherit; }
+input { width: 100%; max-width: 50em; padding: .3em; }
+button { padding: .45em .9em; margin: .3em .3em .3em 0; border: 1px solid #6a2c91; background: #f7f2fc; border-radius: 6px; }
+button:disabled { opacity: .5; }
+:focus { outline: 3px solid #1a5fb4; outline-offset: 2px; }
+progress { width: 100%; max-width: 50em; height: 1.2em; margin-top: .6em; }
+#list { width: 100%; font: inherit; }
+video { width: 100%; max-height: 50vh; background: #000; }
+.hint { color: #444; font-size: .9em; }
+dialog { font: inherit; border: 2px solid #6a2c91; border-radius: 8px; padding: 1em 1.4em; min-width: 30em; }
+.grid select, .grid input { width: 100%; }
+.check input { width: auto; margin-right: .4em; }
+@media (prefers-color-scheme: dark) {
+  body, dialog { background: #161616; color: #eee; }
+  button { background: #2a2136; color: #eee; border-color: #9a6cc4; }
+  input, select { background: #1e1e1e; color: #eee; border: 1px solid #777; }
+  .hint { color: #bbb; }
+}
