@@ -50,6 +50,24 @@ All description sound is made as 24-bit, 48,000 Hz stereo. The MKV copy keeps th
 - Control Comma: settings
 - F1: keys help
 
+## Windows
+
+SonaAudioDescriptionCreator-Setup.exe, in the GitHub release, installs the app on Windows 10 or 11, for you only (no administrator password needed). SonaAudioDescriptionCreator-Windows.zip is the same app without an installer: unzip it and run SonaAudioDescriptionCreator.exe. Windows SmartScreen may warn that it doesn't know the app: choose More info, then Run anyway.
+
+It is the same app with the same keys, made for NVDA, JAWS and Narrator. The descriptions are a list you move through with the arrow keys; the status line is read when it changes.
+
+- ffmpeg, Whisper and Piper come with it, so nothing else needs installing.
+- Voices: a Windows voice (built in, the default), or Piper (downloads 60 MB once).
+- The offline AI needs Ollama, from ollama.com. Install it first, then choose the offline AI in Settings.
+- Projects, models, voices and settings are kept in your Windows profile, in AppData\Roaming\Sona Audio Description Creator.
+- Some movie files can't be played in the app's own player. Then save a described copy (Control E) and play it in any player, such as VLC.
+
+Building it on Linux:
+
+    nix-shell -p curl unzip zip nsis imagemagick nodejs --run windows/build.sh
+
+The working part is windows/app/describer.js, the same steps as describer_core.py; the window is windows/app/www.
+
 ## Copyright note
 
 Describing movies you own, for your own use, is fine. Do not share copies of whole movies with the descriptions mixed in, because the movie belongs to its makers. Sharing only the description text is much safer.

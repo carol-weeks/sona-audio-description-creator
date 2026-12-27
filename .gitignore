@@ -1,3 +1,6 @@
 __pycache__/
 result
 result-*
+windows/build/
+windows/cache/
+windows/app/node_modules/
