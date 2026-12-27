@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sona Audio Description Creator</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'self' file:; style-src 'self' 'unsafe-inline'">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Sona Audio Description Creator</h1>
+  <p id="movie">No movie is open. Press Control O to open one.</p>
+  <label for="notes">Notes for the describer (names of characters, and so on)</label>
+  <input id="notes" placeholder="Example: Anna is the girl with red hair. Tom is her brother." disabled>
+  <div class="bar">
+    <button id="b-open">Open movie</button>
+    <button id="b-desc" disabled>Describe</button>
+    <button id="b-play" disabled>Play with descriptions</button>
+    <button id="b-export" disabled>Save described movie</button>
+    <button id="b-text" disabled>Save descriptions as text</button>
+    <button id="b-stop" disabled>Stop</button>
+    <button id="b-settings">Settings</button>
+  </div>
+  <progress id="bar" max="100" value="0" aria-label="Progress"></progress>
+  <p id="status" role="status" aria-live="polite">Ready.</p>
+  <video id="video" hidden></video>
+  <audio id="narr"></audio>
+  <label for="list">Descriptions</label>
+  <select id="list" size="14" aria-describedby="list-help"></select>
+  <p id="list-help" class="hint">Enter plays from there, F2 edits, Delete removes, Control D describes that moment again.</p>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <h2 id="dlg-title"></h2>
+  <div id="dlg-body"></div>
+</dialog>
+
+<dialog id="settings" aria-labelledby="set-title">
+  <h2 id="set-title">Settings</h2>
+  <div class="grid">
+    <label for="s-engine">Who describes the pictures</label>
+    <select id="s-engine"><option value="claude">Claude, online (best, costs a little)</option><option value="offline">Offline AI on this computer (free, private, slower; needs Ollama)</option></select>
+    <label for="s-claude">Claude model</label><select id="s-claude"></select>
+    <label for="s-key">Anthropic API key</label><input id="s-key" type="password" placeholder="From console.anthropic.com">
+    <label for="s-offline">Offline model</label><select id="s-offline"></select>
+    <label for="s-detail">Description length</label>
+    <select id="s-detail"><option value="short">Short</option><option value="medium">Medium</option><option value="detailed">Detailed</option></select>
+    <label for="s-voice">Voice</label><select id="s-voice"></select>
+    <label for="s-rate">Speech speed (1 is normal)</label><input id="s-rate" type="number" min="0.6" max="2" step="0.1">
+    <label for="s-duck">Movie volume while describing, percent</label><input id="s-duck" type="number" min="0" max="100" step="5">
+    <label for="s-gap">Shortest quiet gap to describe, seconds</label><input id="s-gap" type="number" min="1" max="10" step="0.5">
+    <label class="check"><input id="s-extended" type="checkbox"> Pause the movie when a description needs more time</label>
+    <label for="s-format">Saved movie type</label>
+    <select id="s-format"><option value="mkv">MKV with studio sound (24-bit, 48 kHz)</option><option value="mp4">MP4 for phones and TVs</option></select>
+  </div>
+  <p>Length, quiet gap and speed apply to movies you describe from now on. To use them on a movie already described, choose Describe again from the start, in the Describe menu.</p>
+  <button id="s-save">Save</button> <button id="s-cancel">Cancel</button>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
